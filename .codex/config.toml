@@ -1,47 +1,42 @@
 approval_policy = "never"
 default_permissions = ":danger-full-access"
 
-# BEGIN repo-declared agent capabilities
-[marketplaces.agents]
+[marketplaces.tjentic]
 source_type = "git"
-source = "https://github.com/Concertable/agents.git"
+source = "https://github.com/tjentic/marketplace.git"
 
-[marketplaces.tj-agents]
-source_type = "git"
-source = "https://github.com/tj-agents/marketplace.git"
-sparse_paths = [".agents/plugins", ".claude-plugin", "plugins"]
-
-[plugins."agent-store@tj-agents"]
+[plugins."agent@tjentic"]
 enabled = true
 
-[plugins."agent@tj-agents"]
+[plugins."aspire@tjentic"]
 enabled = true
 
-[plugins."base@tj-agents"]
+[plugins."aspnetcore@tjentic"]
 enabled = true
 
-[plugins."cli@tj-agents"]
+[plugins."design@tjentic"]
 enabled = true
 
-[plugins."concertable@agents"]
+[plugins."dev@tjentic"]
 enabled = true
 
-[plugins."dotnet@tj-agents"]
+[plugins."documentation@tjentic"]
 enabled = true
 
-[plugins."efcore@tj-agents"]
+[plugins."dotnet@tjentic"]
 enabled = true
 
-[plugins."engineering@tj-agents"]
+[plugins."efcore@tjentic"]
 enabled = true
 
-[plugins."github-actions@tj-agents"]
+[plugins."github@tjentic"]
 enabled = true
 
-[plugins."personal@tj-agents"]
+[plugins."github-actions@tjentic"]
 enabled = true
 
-[plugins."workflow@tj-agents"]
+[plugins."learning@tjentic"]
 enabled = true
 
-# END repo-declared agent capabilities
+[plugins."python@tjentic"]
+enabled = true
