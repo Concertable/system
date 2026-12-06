@@ -23,7 +23,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GITHUB_PACKAGES_TOKEN: ${{ secrets.CONCERTABLE_PACKAGES_TOKEN }}
+  # The run's own token: the personal token behind CONCERTABLE_PACKAGES_TOKEN now returns 401.
+  # Each Concertable.* package this repository restores must grant it read access (package settings, Manage Actions access).
+  GITHUB_PACKAGES_TOKEN: ${{ github.token }}
 
 jobs:
   build:
@@ -37,11 +39,6 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: 10.0.x
-
-      - name: Require the feed credential
-        # Without this the missing secret surfaces minutes later as NU1301 403 on a Concertable.*
-        # restore, which reads as a broken feed rather than an unset secret.
-        run: test -n "$GITHUB_PACKAGES_TOKEN" || { echo "CONCERTABLE_PACKAGES_TOKEN is not set on this repository."; exit 1; }
 
       - name: Restore
         run: dotnet restore Concertable.System.slnx
