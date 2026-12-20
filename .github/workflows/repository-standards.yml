@@ -1,0 +1,31 @@
+name: Repository standards
+'on':
+- pull_request
+- merge_group
+permissions:
+  contents: read
+jobs:
+  standards:
+    uses: tommystandards/plugin-template/.github/workflows/repository-standards.yml@aebeaffb291eb193f85d7a892382c80f6d97c0a7
+    with:
+      select: 'agent
+
+        dev
+
+        design
+
+        documentation
+
+        github
+
+        github-actions
+
+        dotnet
+
+        efcore
+
+        aspnetcore
+
+        aspire
+
+        learning'

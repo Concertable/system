@@ -1,47 +1,42 @@
 approval_policy = "never"
 default_permissions = ":danger-full-access"
 
-# BEGIN repo-declared agent capabilities
-[marketplaces.agents]
+[marketplaces.tommystandards]
 source_type = "git"
-source = "https://github.com/Concertable/agents.git"
+source = "https://github.com/tommystandards/marketplace.git"
 
-[marketplaces.tj-agents]
-source_type = "git"
-source = "https://github.com/tj-agents/marketplace.git"
-sparse_paths = [".agents/plugins", ".claude-plugin", "plugins"]
-
-[plugins."agent-store@tj-agents"]
+[plugins."agent@tommystandards"]
 enabled = true
 
-[plugins."agent@tj-agents"]
+[plugins."aspire@tommystandards"]
 enabled = true
 
-[plugins."base@tj-agents"]
+[plugins."aspnetcore@tommystandards"]
 enabled = true
 
-[plugins."cli@tj-agents"]
+[plugins."design@tommystandards"]
 enabled = true
 
-[plugins."concertable@agents"]
+[plugins."dev@tommystandards"]
 enabled = true
 
-[plugins."dotnet@tj-agents"]
+[plugins."documentation@tommystandards"]
 enabled = true
 
-[plugins."efcore@tj-agents"]
+[plugins."dotnet@tommystandards"]
 enabled = true
 
-[plugins."engineering@tj-agents"]
+[plugins."efcore@tommystandards"]
 enabled = true
 
-[plugins."github-actions@tj-agents"]
+[plugins."github@tommystandards"]
 enabled = true
 
-[plugins."personal@tj-agents"]
+[plugins."github-actions@tommystandards"]
 enabled = true
 
-[plugins."workflow@tj-agents"]
+[plugins."learning@tommystandards"]
 enabled = true
 
-# END repo-declared agent capabilities
+[plugins."python@tommystandards"]
+enabled = true
